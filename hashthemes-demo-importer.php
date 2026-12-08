@@ -3,7 +3,7 @@
  * Plugin Name: HashThemes Demo Importer
  * Plugin URI: https://github.com/pzstar/hashthemes-demo-importer
  * Description: Easily imports demo with just one click.
- * Version: 2.1.3
+ * Version: 2.1.4
  * Author: hashthemes
  * Author URI:  https://hashthemes.com
  * Text Domain: hashthemes-demo-importer
@@ -16,7 +16,7 @@ if (!defined('ABSPATH'))
     exit;
 
 
-define('HDI_VERSION', '2.1.3');
+define('HDI_VERSION', '2.1.4');
 
 define('HDI_FILE', __FILE__);
 define('HDI_PLUGIN_BASENAME', plugin_basename(HDI_FILE));
@@ -1778,7 +1778,7 @@ if (!class_exists('HDI_Importer')) {
 
                     // The customizer and widget steps use this to point settings at the new term IDs.
                     HDI_Import_Remapper::save($demo_slug, $wp_import->processed_terms, $xml_filepath, $wp_import->processed_posts);
-                    HDI_Import_Remapper::remap_elementor_data($wp_import->processed_posts, $wp_import->processed_terms);
+                    HDI_Import_Remapper::remap_elementor_data($wp_import->processed_posts, $wp_import->processed_terms, HDI_Import_Remapper::get_url($demo_slug));
                     // Import DONE
                     // set homepage as front page
                     if ($home_slug) {

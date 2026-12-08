@@ -3,7 +3,7 @@ Contributors: hashthemes
 Tags: demo importer, hashthemes, import, one click import
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 2.1.3
+Stable tag: 2.1.4
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -103,6 +103,11 @@ add_filter( 'hdi_import_files', 'hdi_import_files_array' );
 
  
 == Changelog ==
+= 2.1.4 - 8 Dec, 2026 =
+* New demos added for Total Theme: Medical, Gym and EastLight Studio
+* Fix: some images on Elementor pages were missing after the import when the image got a new ID on the site. Elementor images now point at the imported image
+* Fix: buttons and links on Elementor pages led to the demo site. They now link to the same pages on your site
+
 = 2.1.3 - 7 Dec, 2026 =
 * Fix: page links in the imported menus did not work on sites with plain permalinks. The import now switches plain permalinks to Post name, after checking that the server supports pretty links, and leaves any other structure alone
 * Faster import: images are saved as originals only, and their sizes are made in the background after the import, so the import no longer slows down with every plugin that adds image sizes

@@ -280,17 +280,21 @@ class HDI_Import_Remapper {
         return $data;
     }
 
-    /**
-     * Elementor pages name categories by ID in their widgets' settings ("category_ids", "posts_category_ids", "post_cats", and the "category" of WordPress widgets placed in them).
-     */
-    public static function remap_elementor_data($processed_posts, $processed_terms) {
+    /** Elementor data: imported image IDs and files, links to the demo site, and category IDs in widget settings. */
+    public static function remap_elementor_data($processed_posts, $processed_terms, $old_url = '') {
         $map = array();
         foreach ((array) $processed_terms as $old => $new) {
             if ((int) $old && (int) $new && (int) $old !== (int) $new) {
                 $map[(int) $old] = (int) $new;
             }
         }
-        if (!$map) {
+        $images = array();
+        foreach ((array) $processed_posts as $old => $new) {
+            if ((int) $old && (int) $new && 'attachment' === get_post_type((int) $new)) {
+                $images[(int) $old] = (int) $new;
+            }
+        }
+        if (!$map && !$images && !$old_url) {
             return 0;
         }
 
@@ -304,7 +308,7 @@ class HDI_Import_Remapper {
             if (!is_array($data)) {
                 continue;
             }
-            $new = self::remap_deep($data, $map);
+            $new = self::remap_urls(self::remap_images(self::remap_deep($data, $map), $images), $old_url);
             if ($new !== $data) {
                 update_post_meta($post_id, '_elementor_data', wp_slash(wp_json_encode($new)));
                 delete_post_meta($post_id, '_elementor_element_cache');
@@ -312,6 +316,27 @@ class HDI_Import_Remapper {
             }
         }
         return $updated;
+    }
+
+    /** Elementor media settings ({id, url}) point at the imported attachment and its local file. */
+    public static function remap_images($data, $images) {
+        if (!$images || !is_array($data)) {
+            return $data;
+        }
+        if (isset($data['id'], $data['url']) && is_scalar($data['id']) && isset($images[(int) $data['id']])) {
+            $id = $images[(int) $data['id']];
+            $url = wp_get_attachment_url($id);
+            $data['id'] = is_string($data['id']) ? (string) $id : $id;
+            if ($url) {
+                $data['url'] = $url;
+            }
+        }
+        foreach ($data as $key => $value) {
+            if (is_array($value)) {
+                $data[$key] = self::remap_images($value, $images);
+            }
+        }
+        return $data;
     }
 
     /**

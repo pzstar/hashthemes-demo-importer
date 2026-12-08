@@ -128,6 +128,126 @@ $squarepress = array(
 );
 
 $total = array(
+    'total-medical' => array(
+        'name' => 'Medical - Elementor Version',
+        'external_url' => 'https://hashthemes.com/import-files/total/total-medical.zip',
+        'image' => 'https://hashthemes.com/import-files/total/screen/total-medical.jpg',
+        'preview_url' => 'https://demo.hashthemes.com/total/medical',
+        'options_array' => array('sfm_settings'),
+        'hash_forms' => array('appointment-request'),
+        'menu_array' => array(
+            'primary' => 'Primary Menu'
+        ),
+        'home_slug' => 'home',
+        'blog_slug' => 'blog',
+        'plugins' => array(
+            'elementor' => array(
+                'name' => 'Elementor',
+                'source' => 'wordpress',
+                'file_path' => 'elementor/elementor.php',
+            ),
+            'easy-elementor-addons' => array(
+                'name' => 'Easy Elementor Addons',
+                'source' => 'wordpress',
+                'file_path' => 'easy-elementor-addons/easy-elementor-addons.php'
+            ),
+            'simple-floating-menu' => array(
+                'name' => 'Simple Floating Menu',
+                'source' => 'wordpress',
+                'file_path' => 'simple-floating-menu/simple-floating-menu.php',
+            ),
+            'hash-form' => array(
+                'name' => 'Hash Form - Drag & Drop Form Builder',
+                'source' => 'wordpress',
+                'file_path' => 'hash-form/hash-form.php',
+            ),
+            'onyx-dark-mode-switcher' => array(
+                'name' => 'Onyx Dark Mode Switcher',
+                'source' => 'wordpress',
+                'file_path' => 'onyx-dark-mode-switcher/onyx-dark-mode-switcher.php',
+            )
+        )
+    ),
+    'total-gym' => array(
+        'name' => 'Gym - Elementor Version',
+        'external_url' => 'https://hashthemes.com/import-files/total/total-gym.zip',
+        'image' => 'https://hashthemes.com/import-files/total/screen/total-gym.jpg',
+        'preview_url' => 'https://demo.hashthemes.com/total/gym',
+        'options_array' => array('sfm_settings'),
+        'hash_forms' => array('form'),
+        'menu_array' => array(
+            'primary' => 'Main Menu'
+        ),
+        'home_slug' => 'home',
+        'blog_slug' => 'fitness-news',
+        'plugins' => array(
+            'elementor' => array(
+                'name' => 'Elementor',
+                'source' => 'wordpress',
+                'file_path' => 'elementor/elementor.php',
+            ),
+            'easy-elementor-addons' => array(
+                'name' => 'Easy Elementor Addons',
+                'source' => 'wordpress',
+                'file_path' => 'easy-elementor-addons/easy-elementor-addons.php'
+            ),
+            'simple-floating-menu' => array(
+                'name' => 'Simple Floating Menu',
+                'source' => 'wordpress',
+                'file_path' => 'simple-floating-menu/simple-floating-menu.php',
+            ),
+            'hash-form' => array(
+                'name' => 'Hash Form - Drag & Drop Form Builder',
+                'source' => 'wordpress',
+                'file_path' => 'hash-form/hash-form.php',
+            ),
+            'onyx-dark-mode-switcher' => array(
+                'name' => 'Onyx Dark Mode Switcher',
+                'source' => 'wordpress',
+                'file_path' => 'onyx-dark-mode-switcher/onyx-dark-mode-switcher.php',
+            )
+        )
+    ),
+    'eastlight-studio' => array(
+        'name' => 'EastLight Studio - Customizer Version',
+        'external_url' => 'https://hashthemes.com/import-files/total/eastlight-studio.zip',
+        'image' => 'https://hashthemes.com/import-files/total/screen/total-studio.jpg',
+        'preview_url' => 'https://demo.hashthemes.com/total/eastlight-studio',
+        'options_array' => array('sfm_settings'),
+        'hash_forms' => array('eastlight-contact-form', 'eastlight-booking-form'),
+        'menu_array' => array(
+            'primary' => 'Eastlight Menu'
+        ),
+        'home_slug' => 'home',
+        'blog_slug' => 'field-notes',
+        'plugins' => array(
+            'elementor' => array(
+                'name' => 'Elementor',
+                'source' => 'wordpress',
+                'file_path' => 'elementor/elementor.php',
+            ),
+            'easy-elementor-addons' => array(
+                'name' => 'Easy Elementor Addons',
+                'source' => 'wordpress',
+                'file_path' => 'easy-elementor-addons/easy-elementor-addons.php'
+            ),
+            'simple-floating-menu' => array(
+                'name' => 'Simple Floating Menu',
+                'source' => 'wordpress',
+                'file_path' => 'simple-floating-menu/simple-floating-menu.php',
+            ),
+            'hash-form' => array(
+                'name' => 'Hash Form - Drag & Drop Form Builder',
+                'source' => 'wordpress',
+                'file_path' => 'hash-form/hash-form.php',
+            ),
+            'onyx-dark-mode-switcher' => array(
+                'name' => 'Onyx Dark Mode Switcher',
+                'source' => 'wordpress',
+                'file_path' => 'onyx-dark-mode-switcher/onyx-dark-mode-switcher.php',
+            )
+        )
+    ),
     'hotel' => array(
         'name' => 'Hotel - Elementor Version',
         'external_url' => 'https://hashthemes.com/import-files/total/hotel.zip',
