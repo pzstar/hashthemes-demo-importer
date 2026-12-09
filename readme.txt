@@ -2,7 +2,7 @@
 Contributors: hashthemes
 Tags: demo importer, hashthemes, import, one click import
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.1.4
 Requires PHP: 7.2
 License: GPLv2 or later
